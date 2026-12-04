@@ -11,7 +11,6 @@ public class Day3
     private const int GridWidth = 141;
     private const int GridHeight = 141;
     
-    
     public static void Part1()
     {
         using var reader = TextUtils.GetStreamReaderFromTextFile(@"Day3/input.txt");
@@ -44,6 +43,34 @@ public class Day3
             }
         }
         Console.WriteLine($"[Day 3 / Part 1]: Total squares count = {squaresCount}");
+    }
+
+    public static void Part2()
+    {
+        using var reader = TextUtils.GetStreamReaderFromTextFile(@"Day3/input.txt");
+        FillTreeCoordinates(reader);
+        var squaresCount = 0;
+
+        foreach (var tree1 in TreeLocations)
+        {
+            foreach (var tree2 in TreeLocations)
+            {
+                if (tree1 == tree2)
+                    continue;
+
+                var tiltedSideVector = tree2 - tree1;
+                if (!(tiltedSideVector.Real >= 1 && tiltedSideVector.Imaginary >= 0))
+                    continue;
+
+                var tree3Coordinates = tree1 + (tiltedSideVector * Complex.ImaginaryOne);
+                var tree4Coordinates = tree2 + (tiltedSideVector * Complex.ImaginaryOne);
+                if (TreeLocations.Contains(tree3Coordinates) && TreeLocations.Contains(tree4Coordinates))
+                {
+                    squaresCount++;
+                }
+            }
+        }
+        Console.WriteLine($"[Day 3 / Part 2]: Total squares count = {squaresCount}");
     }
     
     private static void FillTreeCoordinates(StreamReader reader)
