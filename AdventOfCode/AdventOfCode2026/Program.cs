@@ -1,3 +1,3 @@
-﻿using AdventOfCode2026.Day2;
+﻿using AdventOfCode2026.Day3;
 
-Day2.Part2();
+Day3.Part1();
