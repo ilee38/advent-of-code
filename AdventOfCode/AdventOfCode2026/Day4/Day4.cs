@@ -6,7 +6,7 @@ public class Day4
 {
     public static void Part1()
     {
-        // TODO: debug solution, input too high
+        // TODO: debug solution, result is too high (8891)
         
         var totalInstructionCount = 0;
         using var reader = TextUtils.GetStreamReaderFromTextFile(@"Day4/input.txt");
@@ -25,9 +25,16 @@ public class Day4
             uniqueChars.Remove('?');
 
             // Special case: barcode contains no '?' characters
-            if (!barcode.Contains('?'))
+            if (!(barcode.Contains('?') || uniqueChars.Count == 1))
             {
-                totalInstructionCount += uniqueChars.Count;
+                if (uniqueChars.Count == line.Length)
+                {
+                    totalInstructionCount += uniqueChars.Count;   
+                }
+                else
+                {
+                    Console.WriteLine($"{line}");    
+                }
                 continue;
             }
 
@@ -41,7 +48,6 @@ public class Day4
             }
 
             var minimumInstructions = uniqueChars.Count;
-            var p1 = 0;
             var p2 = minimumInstructions;
             while (p2 < length)
             {
