@@ -68,7 +68,63 @@ public class Day5
          }
       }
       var sumOfNumbers = visited.Sum();
-      Console.WriteLine($"[Day 5 | Part 1: {sumOfNumbers}]");
+      Console.WriteLine($"[Day 5 | Part 1]: {sumOfNumbers}");
+   }
+
+   public static void Part2()
+   {
+      var buttonsList = GetButtons();
+      var q = new Queue<long>();
+      var visited = new HashSet<long>();
+      var adjacencyList = new Dictionary<long, List<long>>();
+      
+      // These are the distances from the root node (i.e. 0) to every other node.
+      var distances = new Dictionary<long, int>();
+
+      visited.Add(0);
+      q.Enqueue(0);
+      distances[0] = 0;
+      while (q.Count > 0)
+      {
+         var currentNumber = q.Dequeue();
+         adjacencyList.Add(currentNumber, new List<long>());
+         
+         // Process current node (i.e. number). Each button press represents an "edge" that takes us to the next node.
+         // we need to press each button in the buttons list to know what are the nodes in the next level. In this way, we're 
+         // creating the graph as we go
+         foreach (var button in buttonsList)
+         {
+            var buttonPressResult = PressButton(currentNumber, button);
+            
+            // Since the "microwave's display" can only show at most four digits, i.e. 9999 is the highest number we can reach, we don't consider higher numbers
+            var nextNumber = buttonPressResult < 10000 ? buttonPressResult : currentNumber;
+            
+            // If we already have the number, we don't process it anymore. Thus pruning all paths that make repeated numbers.
+            if (!visited.Contains(nextNumber))
+            {
+               adjacencyList[currentNumber].Add(nextNumber);    
+            }
+         }
+
+         foreach (var neighbor in adjacencyList[currentNumber])
+         {
+            if (!visited.Contains(neighbor))
+            {
+               visited.Add(neighbor);
+               if (distances.ContainsKey(neighbor))
+               {
+                  distances[neighbor] = distances[currentNumber] + 1;
+               }
+               else
+               {
+                  distances.Add(neighbor, distances[currentNumber] + 1);
+               }
+               q.Enqueue(neighbor);     
+            }
+         }
+      }
+      var sumOfNumbers = visited.Sum();
+      Console.WriteLine($"[Day 5 | Part 2]: {sumOfNumbers}");     
    }
 
    private static List<string> GetButtons()
